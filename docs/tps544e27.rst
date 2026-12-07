@@ -1,0 +1,28 @@
+TPS544E27 hwmon attributes
+=========================
+
+All paths are relative to the TPS544E27 hwmon directory.
+
+======================================== ======= =================================
+Attribute                                Command Meaning
+======================================== ======= =================================
+in0_input                                0x8B    VOUT (mV)
+in1_input                                0x88    VIN (mV)
+curr1_input                              0x8C    IOUT (mA)
+curr2_input                              0x89    IIN (mA)
+temp1_input                              0x8D    Die temperature (millidegrees C)
+power1_input                             0x97    Input power (microwatts)
+curr1_crit                               0x46    Valley fault threshold (mA)
+curr1_crit_alarm                         0x7B    Latched fault, bit 7 (0 or 1)
+curr1_max                                0x4A    Average warning threshold (mA)
+curr1_max_alarm                          0x7B    Latched warning, bit 5 (0 or 1)
+functions/switching_frequency_hz         0x33    Nominal setting (Hz)
+functions/output_enable                  0x01    Commanded state, bit 7 (0 or 1)
+======================================== ======= =================================
+
+The VOUT telemetry word has an absolute LSB of 1/512 V. VIN, IIN,
+IOUT, temperature and input power use LINEAR11. Current and switching
+frequency controls present engineering values rather than mantissas.
+
+The ``registers/`` directory exposes selected read-only raw values in
+hexadecimal. See ``register-map.md`` for command-level transaction types.
